@@ -1,0 +1,41 @@
+import { Phone, MessageCircle } from "lucide-react";
+import { businessConfig } from "@/config/business";
+import { buildBranchWhatsAppUrl } from "@/lib/whatsapp";
+import type { Locale } from "@/lib/i18n";
+
+export default function MobileCallCta({ lang = "en" }: { lang?: Locale }) {
+  const isSi = lang === "si";
+  const mainBranch = businessConfig.branches.moratuwa;
+  const whatsappUrl = buildBranchWhatsAppUrl("moratuwa", lang);
+
+  return (
+    <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-2 sm:hidden">
+      <a
+        href={mainBranch.primaryPhone.telHref}
+        aria-label={
+          isSi
+            ? `මොරටුව ප්‍රධාන ශාඛාව අමතන්න: ${mainBranch.primaryPhone.display}`
+            : `Call Moratuwa Main Branch at ${mainBranch.primaryPhone.display}`
+        }
+        className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#171B20] border border-white/15 px-3 py-2.5 text-xs font-bold text-[#F4F1EA] shadow-lg shadow-black/25 hover:bg-[#242A32] transition-colors"
+      >
+        <Phone className="h-4 w-4 shrink-0 text-[#D87943]" aria-hidden="true" />
+        <span>{isSi ? "අමතන්න" : "Call Now"}</span>
+      </a>
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={
+          isSi
+            ? `WhatsApp මගින් සම්බන්ධ වන්න: ${businessConfig.whatsapp.display}`
+            : `WhatsApp Bandula Battery at ${businessConfig.whatsapp.display}`
+        }
+        className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2.5 text-xs font-bold text-[#171B20] shadow-lg shadow-black/25 hover:bg-[#1EC05B] transition-colors"
+      >
+        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  );
+}

@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), var(--font-noto-sinhala), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-noto-sinhala), var(--font-dm-sans), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-graphite: #17191C;
+  --color-charcoal: #252A2E;
+  --color-canvas: #F5F2EB;
+  --color-surface: #FFFFFF;
+  --color-orange: #F05A28;
+  --color-steel: #77818A;
+  --color-green: #285B50;
+  --color-border: #E2DED5;
+  --color-whatsapp: #25D366;
+}
+
+:root {
+  --bg-canvas: #F5F2EB;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #17191C;
+  --ink-charcoal: #252A2E;
+  --ink-steel: #77818A;
+  --signal-orange: #F05A28;
+  --deep-green: #285B50;
+  --border-subtle: #E2DED5;
+  --whatsapp-green: #25D366;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: #F5F2EB;
+  color: #17191C;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #F05A28;
+  outline-offset: 2px;
+}
+
+/* Initial load & scroll-triggered editorial motion */
+@keyframes bandulaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bandulaImageClip {
+  from {
+    opacity: 0;
+    clip-path: inset(8% 0% 8% 0%);
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0%);
+    transform: scale(1);
+  }
+}
+
+@keyframes bandulaNavIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-nav-in {
+  animation: bandulaNavIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-in {
+  animation: bandulaFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-in-delay-1 {
+  animation: bandulaFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both;
+}
+
+.animate-hero-in-delay-2 {
+  animation: bandulaFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.animate-hero-image {
+  animation: bandulaImageClip 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+/* Scroll-triggered reveal variants */
+.reveal-base {
+  will-change: opacity, transform;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal-fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-image-clip {
+  opacity: 0;
+  clip-path: inset(6% 0% 6% 0%);
+  transform: scale(1.03);
+}
+
+.reveal-image-clip.is-visible {
+  opacity: 1;
+  clip-path: inset(0% 0% 0% 0%);
+  transform: scale(1);
+}
+
+.reveal-slide-left {
+  opacity: 0;
+  transform: translateX(-22px);
+}
+
+.reveal-slide-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-slide-right {
+  opacity: 0;
+  transform: translateX(22px);
+}
+
+.reveal-slide-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Smooth FAQ accordion transition */
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-nav-in,
+  .animate-hero-in,
+  .animate-hero-in-delay-1,
+  .animate-hero-in-delay-2,
+  .animate-hero-image,
+  .reveal-base,
+  .reveal-fade-up,
+  .reveal-image-clip,
+  .reveal-slide-left,
+  .reveal-slide-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
