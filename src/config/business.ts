@@ -64,6 +64,8 @@ export interface BusinessConfig {
   privacyTelHref: string;
   facebookPageName: string;
   facebookUrl: string;
+  privacyEmail?: string;
+
   whatsapp: {
     display: string;
     raw: string;
