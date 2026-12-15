@@ -110,7 +110,7 @@ export default function BatteryRepairPage({ lang = "en" }: { lang?: Locale }) {
 
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/15">
               <Image
-                src="/images/bandula/moratuwa-workshop-interior.jpg"
+                src="/images/bandula/moratuwa-workshop-interior.jpeg"
                 alt={
                   isSi
                     ? "බන්දුල බැටරි අලුත්වැඩියා සහ පරීක්ෂණ වැඩපොළ"

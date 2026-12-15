@@ -139,7 +139,7 @@ export default function BandulaHome({ lang = "en" }: { lang?: Locale }) {
                 <div className="group relative overflow-hidden rounded-3xl border border-[#E2DED5] dark:border-white/15 bg-[#17191C] shadow-lg">
                   <div className="relative aspect-[4/3] w-full">
                     <Image
-                      src="/images/bandula/moratuwa-workshop-interior.jpg"
+                      src="/images/bandula/moratuwa-workshop-interior.jpeg"
                       alt={
                         isSi
                           ? "බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් වැඩපොළ"
