@@ -11,15 +11,23 @@ export default function DesktopNavigation({ lang = "en" }: { lang?: Locale }) {
   const navItems = getMainNavigation(activeLang);
 
   return (
-    <nav aria-label={activeLang === "si" ? "ප්‍රධාන මෙනුව" : "Primary navigation"} className="hidden lg:block">
-      <ul className="flex items-center gap-0.5 xl:gap-1" role="list">
+    <nav
+      aria-label={activeLang === "si" ? "ප්‍රධාන මෙනුව" : "Primary navigation"}
+      className="hidden xl:block min-w-0"
+    >
+      <ul
+        className="flex items-center gap-0.5 rounded-2xl border border-[#E2DED5] dark:border-white/15 bg-[#F5F2EB]/80 dark:bg-[#232832]/80 p-1"
+        role="list"
+      >
         {navItems.map((item) => {
           const isHome = item.href === "/" || item.href === "/si";
-          const isBranches = item.href.includes("/branches/");
+          const isBranches = item.href.endsWith("/branches") || item.href.includes("/branches/");
           const isActive = isHome
             ? pathname === item.href
             : isBranches
-              ? pathname.includes("/branches/")
+              ? pathname === "/branches" ||
+                pathname === "/si/branches" ||
+                pathname.includes("/branches/")
               : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
           return (
@@ -27,22 +35,19 @@ export default function DesktopNavigation({ lang = "en" }: { lang?: Locale }) {
               <Link
                 href={item.href}
                 className={cn(
-                  "group relative inline-flex items-center whitespace-nowrap rounded-sm px-2.5 xl:px-3 py-2 text-[13px] tracking-tight transition-colors duration-200",
+                  "relative inline-flex items-center whitespace-nowrap rounded-xl px-2.5 2xl:px-3 py-1.5 text-[12.5px] 2xl:text-[13px] tracking-tight transition-all duration-200",
                   isActive
-                    ? "font-bold text-[#17191C]"
-                    : "font-medium text-[#77818A] hover:text-[#17191C]"
+                    ? "bg-[#FFFFFF] dark:bg-[#1A1D24] font-bold text-[#17191C] dark:text-[#F5F2EB] shadow-xs"
+                    : "font-medium text-[#5C646D] dark:text-[#A1AAB3] hover:text-[#17191C] dark:hover:text-white"
                 )}
               >
+                {isActive && (
+                  <span
+                    className="mr-1.5 h-1.5 w-1.5 rounded-full bg-[#F81E0E]"
+                    aria-hidden="true"
+                  />
+                )}
                 <span>{item.label}</span>
-                <span
-                  className={cn(
-                    "absolute inset-x-2.5 -bottom-[1px] h-[2px] rounded-full transition-all duration-200",
-                    isActive
-                      ? "bg-[#F05A28] opacity-100 scale-x-100"
-                      : "bg-[#17191C]/30 opacity-0 scale-x-0 group-hover:opacity-100 group-hover:scale-x-100"
-                  )}
-                  aria-hidden="true"
-                />
               </Link>
             </li>
           );

@@ -19,7 +19,7 @@ export default function LanguageSwitcher({
   if (variant === "mobile") {
     return (
       <div
-        className="flex items-center gap-1 rounded-sm border border-[#E2DED5] bg-[#F5F2EB] p-1 text-xs font-semibold"
+        className="flex items-center gap-1 rounded-xl border border-[#E2DED5] dark:border-white/15 bg-[#F5F2EB] dark:bg-[#232832] p-1 text-xs font-semibold"
         role="group"
         aria-label={isSi ? "භාෂාව තෝරන්න" : "Language switcher"}
       >
@@ -27,10 +27,10 @@ export default function LanguageSwitcher({
           href={enHref}
           hrefLang="en"
           className={cn(
-            "flex-1 rounded-xs px-3 py-1.5 text-center transition-colors",
+            "flex-1 rounded-lg px-3 py-1.5 text-center transition-colors",
             !isSi
-              ? "bg-[#17191C] text-[#FFFFFF]"
-              : "text-[#77818A] hover:text-[#17191C]"
+              ? "bg-[#0302CF] text-[#FFFFFF]"
+              : "text-[#5C646D] dark:text-[#A1AAB3] hover:text-[#17191C] dark:hover:text-white"
           )}
         >
           English
@@ -39,10 +39,10 @@ export default function LanguageSwitcher({
           href={siHref}
           hrefLang="si"
           className={cn(
-            "flex-1 rounded-xs px-3 py-1.5 text-center transition-colors",
+            "flex-1 rounded-lg px-3 py-1.5 text-center transition-colors",
             isSi
-              ? "bg-[#17191C] text-[#FFFFFF]"
-              : "text-[#77818A] hover:text-[#17191C]"
+              ? "bg-[#0302CF] text-[#FFFFFF]"
+              : "text-[#5C646D] dark:text-[#A1AAB3] hover:text-[#17191C] dark:hover:text-white"
           )}
         >
           සිංහල
@@ -53,7 +53,7 @@ export default function LanguageSwitcher({
 
   return (
     <div
-      className="inline-flex items-center gap-0.5 rounded-sm border border-[#E2DED5] bg-[#F5F2EB] p-0.5 text-[11px] font-semibold"
+      className="inline-flex items-center gap-0.5 rounded-xl border border-[#E2DED5] dark:border-white/15 bg-[#F5F2EB] dark:bg-[#232832] p-0.5 text-[11px] font-semibold shrink-0"
       role="group"
       aria-label={isSi ? "භාෂාව තෝරන්න" : "Language switcher"}
     >
@@ -62,10 +62,10 @@ export default function LanguageSwitcher({
         hrefLang="en"
         aria-label="Switch language to English"
         className={cn(
-          "rounded-xs px-2 py-1 transition-colors",
+          "rounded-lg px-2 py-1 transition-colors",
           !isSi
-            ? "bg-[#17191C] text-[#FFFFFF] font-bold"
-            : "text-[#77818A] hover:text-[#17191C]"
+            ? "bg-[#0302CF] text-[#FFFFFF] font-bold"
+            : "text-[#5C646D] dark:text-[#A1AAB3] hover:text-[#17191C] dark:hover:text-white"
         )}
       >
         EN
@@ -75,10 +75,10 @@ export default function LanguageSwitcher({
         hrefLang="si"
         aria-label="භාෂාව සිංහලට මාරු කරන්න"
         className={cn(
-          "rounded-xs px-2 py-1 transition-colors",
+          "rounded-lg px-2 py-1 transition-colors",
           isSi
-            ? "bg-[#17191C] text-[#FFFFFF] font-bold"
-            : "text-[#77818A] hover:text-[#17191C]"
+            ? "bg-[#0302CF] text-[#FFFFFF] font-bold"
+            : "text-[#5C646D] dark:text-[#A1AAB3] hover:text-[#17191C] dark:hover:text-white"
         )}
       >
         සිංහල

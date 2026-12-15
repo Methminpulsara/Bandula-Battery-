@@ -45,10 +45,11 @@ export function localizeHref(href: string, lang: Locale): string {
 
 const NAV_LABELS_SI: Record<string, string> = {
   "/": "මුල් පිටුව",
-  "/battery-repair": "බැටරි අලුත්වැඩියාව",
-  "/battery-charging": "බැටරි චාජ් කිරීම",
-  "/branches/moratuwa": "අපගේ ශාඛා",
-  "/batteries": "බැටරි නිෂ්පාදන",
+  "/battery-repair": "අලුත්වැඩියාව",
+  "/battery-charging": "චාජ් කිරීම",
+  "/branches": "ශාඛා",
+  "/batteries": "බැටරි",
+  "/about": "අප ගැන",
   "/contact": "සම්බන්ධ වන්න",
 };
 
@@ -89,10 +90,10 @@ const FOOTER_SERVICE_SI: Record<string, string> = {
 };
 
 const FOOTER_BRANCH_SI: Record<string, string> = {
+  "/about": "අප ගැන (1991 සිට)",
   "/branches/moratuwa": "මොරටුව ප්‍රධාන ශාඛාව",
   "/branches/mount-lavinia": "චන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස්",
   "/contact": "සම්බන්ධ වන්න සහ මගපෙන්වීම",
-  "/about": "අප පිළිබඳව",
   "/privacy-policy": "පෞද්ගලිකත්ව ප්‍රතිපත්තිය",
 };
 

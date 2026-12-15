@@ -63,31 +63,32 @@ export default function PrivacyPolicyPage() {
       <section className="border-b border-slate-200 bg-white py-12 sm:py-16">
         <Container className="max-w-3xl">
           <div className="space-y-8 text-sm leading-relaxed text-slate-700">
-            <div className="rounded-xl border border-slate-200 bg-[#F4F1EA] p-5">
-              <p className="font-bold text-[#171B20]">Policy information</p>
+            <div className="rounded-sm border border-[#E2DED5] bg-[#F5F2EB] p-5">
+              <p className="font-bold text-[#17191C]">Policy information</p>
               <p className="mt-2">
                 <strong>Last updated:</strong> {LAST_UPDATED}
               </p>
               <p className="mt-1">
-                <strong>Business:</strong> {businessConfig.legalName}, trading as {businessConfig.displayName}.
+                <strong>Main Business:</strong> {businessConfig.legalName} (Moratuwa: {businessConfig.address.full}).
               </p>
               <p className="mt-1">
-                <strong>Address:</strong> {businessConfig.address.full} ({businessConfig.address.landmark}).
+                <strong>Mount Lavinia Branch:</strong> {businessConfig.branches["mount-lavinia"].name} ({businessConfig.branches["mount-lavinia"].address.full}).
               </p>
               <p className="mt-1">
-                <strong>Privacy contact:</strong>{" "}
+                <strong>Privacy &amp; Enquiry Telephone:</strong>{" "}
                 <a
-                  href={`mailto:${businessConfig.privacyEmail}`}
-                  className="font-semibold text-[#171B20] underline underline-offset-2"
+                  href={businessConfig.privacyTelHref}
+                  className="font-semibold text-[#17191C] underline underline-offset-2 hover:text-[#F05A28]"
                 >
-                  {businessConfig.privacyEmail}
+                  {businessConfig.privacyPhone}
                 </a>
               </p>
             </div>
 
             <PolicySection title="1. Who we are and what this policy covers">
               <p>
-                This website is operated by {businessConfig.legalName} (&quot;Bandula Battery&quot;, &quot;we&quot;, &quot;us&quot; or &quot;our&quot;)..
+                This website is operated by {businessConfig.legalName} (&quot;Bandula Battery&quot;, &quot;we&quot;, &quot;us&quot; or &quot;our&quot;),
+                together with our Mount Lavinia branch, {businessConfig.branches["mount-lavinia"].name}.
                 This policy explains how we handle information when you visit our website, contact us by
                 telephone or WhatsApp, use the website enquiry form, or interact with features such as
                 the embedded Google Map.
@@ -184,7 +185,7 @@ export default function PrivacyPolicyPage() {
                 The cookie preference component stores your choice in your browser&apos;s local storage under
                 the key{" "}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">
-                  td-automotive-cookie-consent-v1
+                  bandula-battery-cookie-consent-v1
                 </code>
                 . This is browser local storage, not a cookie. It allows the website to remember whether
                 you accepted or declined optional GA4 analytics cookies on that browser.
@@ -290,13 +291,13 @@ export default function PrivacyPolicyPage() {
                 external services.
               </p>
               <p>
-                To ask a question about information you have provided to Bandula Battery, or to request
-                access, correction or deletion where applicable, contact us at{" "}
+                To ask a question about information you have provided to Bandula Battery Sales And Service or Chandula Battery Sales &amp; Service, or to request
+                access, correction or deletion where applicable, call us on{" "}
                 <a
-                  href={`mailto:${businessConfig.privacyEmail}`}
-                  className="font-semibold text-[#171B20] underline underline-offset-2"
+                  href={businessConfig.privacyTelHref}
+                  className="font-semibold text-[#17191C] underline underline-offset-2 hover:text-[#F05A28]"
                 >
-                  {businessConfig.privacyEmail}
+                  {businessConfig.privacyPhone}
                 </a>
                 . We may need to verify your identity before acting on a request. Some records may need
                 to be retained where the law or legitimate business recordkeeping requires it.
@@ -324,28 +325,30 @@ export default function PrivacyPolicyPage() {
               </p>
             </PolicySection>
 
-            <div className="rounded-xl border border-slate-200 bg-[#F4F1EA] p-5 text-sm">
-              <p className="font-bold text-[#171B20]">{businessConfig.legalName}</p>
-              <p className="mt-1 text-slate-600">Trading as {businessConfig.displayName}</p>
-              <p className="mt-1 text-slate-600">
-                {businessConfig.address.full} ({businessConfig.address.landmark})
+            <div className="rounded-sm border border-[#E2DED5] bg-[#F5F2EB] p-5 text-sm">
+              <p className="font-bold text-[#17191C]">{businessConfig.legalName}</p>
+              <p className="mt-1 text-[#77818A]">
+                Main Location: {businessConfig.address.full}
               </p>
-              <p className="mt-1 text-slate-600">
-                Phone / WhatsApp:{" "}
+              <p className="mt-1 text-[#77818A]">
+                Mount Lavinia Branch: {businessConfig.branches["mount-lavinia"].name} — {businessConfig.branches["mount-lavinia"].address.full}
+              </p>
+              <p className="mt-1 text-[#77818A]">
+                Telephone:{" "}
                 <a
                   href={businessConfig.contact.telHref}
-                  className="font-semibold text-[#171B20] underline"
+                  className="font-semibold text-[#17191C] underline"
                 >
                   {businessConfig.contact.phoneDisplay}
                 </a>
-              </p>
-              <p className="mt-1 text-slate-600">
-                Privacy email:{" "}
+                {" · "}WhatsApp:{" "}
                 <a
-                  href={`mailto:${businessConfig.privacyEmail}`}
-                  className="font-semibold text-[#171B20] underline"
+                  href={businessConfig.contact.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#17191C] underline"
                 >
-                  {businessConfig.privacyEmail}
+                  {businessConfig.contact.whatsappDisplay}
                 </a>
               </p>
             </div>

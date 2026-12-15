@@ -21,11 +21,11 @@ export function getMountLaviniaFaqs(lang: Locale) {
   if (lang === "si") {
     return [
       {
-        q: "චන්දුල බැටරි සහ බන්දුල බැටරි අතර සම්බන්ධය කුමක්ද?",
-        a: "චන්දුල බැටරි යනු මොරටුව බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් ආයතනයේ ගල්කිස්ස අනුබද්ධ ශාඛාවයි.",
+        q: "චන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් සහ බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් අතර සම්බන්ධය කුමක්ද?",
+        a: "චන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් යනු මොරටුව බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් ආයතනයේ ගල්කිස්ස ශාඛාවයි.",
       },
       {
-        q: "ගල්කිස්ස චන්දුල බැටරි ශාඛාව සම්බන්ධ කර ගන්නේ කෙසේද?",
+        q: "ගල්කිස්ස චන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් ශාඛාව සම්බන්ධ කර ගන්නේ කෙසේද?",
         a: "011-4374432 දුරකථන අංකයෙන් ගල්කිස්ස ශාඛාවට සෘජුවම ඇමතිය හැකි අතර, 077-7438888 අංකයෙන් WhatsApp මගින්ද විමසිය හැකිය.",
       },
       {
@@ -36,11 +36,11 @@ export function getMountLaviniaFaqs(lang: Locale) {
   }
   return [
     {
-      q: "Is Chandula Battery part of Bandula Battery Sales & Service?",
-      a: "Yes. Chandula Battery is the Mount Lavinia sub-branch of Bandula Battery Sales & Service.",
+      q: "Is Chandula Battery Sales & Service part of Bandula Battery Sales And Service?",
+      a: "Yes. Chandula Battery Sales & Service is the Mount Lavinia branch of Bandula Battery Sales And Service.",
     },
     {
-      q: "How can I contact the Chandula Battery Mount Lavinia branch?",
+      q: "How can I contact Chandula Battery Sales & Service in Mount Lavinia?",
       a: "You can call the Mount Lavinia branch directly on 011-4374432, or message our shared WhatsApp number 077-7438888.",
     },
     {
@@ -58,45 +58,45 @@ export default function MountLaviniaBranchPage({ lang = "en" }: { lang?: Locale 
   const faqs = getMountLaviniaFaqs(lang);
 
   return (
-    <div className="bg-[#F4F1EA] text-[#171B20]">
-      {/* Distinct Editorial Header for Sub-Branch */}
-      <section className="border-b border-[#D9DED9] bg-[#105452] py-10 sm:py-14 text-white">
+    <div className="bg-[#F5F2EB] text-[#17191C]">
+      {/* Distinct Editorial Header for Mount Lavinia Branch */}
+      <section className="border-b border-white/10 bg-[#252A2E] py-10 sm:py-14 text-white">
         <Container>
           <Breadcrumb
             items={[
               { label: isSi ? "මුල් පිටුව" : "Home", href: localizeHref("/", lang) },
-              { label: isSi ? "චන්දුල බැටරි (ගල්කිස්ස)" : "Chandula Battery (Mount Lavinia)" },
+              { label: isSi ? "චන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස්" : "Chandula Battery Sales & Service" },
             ]}
           />
           <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
             <div>
-              <span className="inline-block rounded bg-white/15 border border-white/25 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#F4F1EA]">
+              <span className="inline-block rounded-xs border border-[#285B50] bg-[#285B50]/25 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#F5F2EB]">
                 {isSi ? branch.relationshipLabelSi : branch.relationshipLabel}
               </span>
-              <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              <h1 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
                 {isSi
-                  ? "ගල්කිස්ස බැටරි අලුත්වැඩියා සහ චාජ් කිරීම | චන්දුල බැටරි"
-                  : "Battery Repair & Charging in Mount Lavinia | Chandula Battery"}
+                  ? "ගල්කිස්ස බැටරි අලුත්වැඩියා සහ චාජ් කිරීම | චන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස්"
+                  : "Battery Repair & Charging in Mount Lavinia | Chandula Battery Sales & Service"}
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-[#F4F1EA]/85 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#F5F2EB]/85 leading-relaxed">
                 {isSi
-                  ? "බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් හි ගල්කිස්ස අනුබද්ධ ශාඛාව වන චන්දුල බැටරි වෙතින් බැටරි පරීක්ෂාව, චාජ් කිරීම සහ අලුත්වැඩියා උපදෙස් ලබා ගන්න."
-                  : "Chandula Battery is the Mount Lavinia sub-branch of Bandula Battery Sales & Service, serving motorists in Mount Lavinia and surrounding areas with battery testing, charging, and repair assistance."}
+                  ? "බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් හි ගල්කිස්ස ශාඛාව වන චන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් වෙතින් ගල්කිස්ස සහ දෙහිවල අවට රියදුරන්ට බැටරි පරීක්ෂාව, චාජ් කිරීම සහ අලුත්වැඩියා සේවා."
+                  : "Chandula Battery Sales & Service is the Mount Lavinia branch of Bandula Battery Sales And Service, serving motorists in Mount Lavinia, Dehiwala, and Ratmalana with battery testing, charging, and repair assistance."}
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={branch.primaryPhone.telHref}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[#171B20] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#242A32]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-[#F05A28] px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#d94d1e]"
                 >
-                  <Phone className="h-4 w-4 text-[#D87943]" aria-hidden="true" />
+                  <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>{isSi ? `අමතන්න (${branch.primaryPhone.display})` : `Call ${branch.primaryPhone.display}`}</span>
                 </a>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded bg-[#25D366] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#171B20] hover:bg-[#1EC05B]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-[#25D366] px-4 py-2.5 text-xs sm:text-sm font-bold text-[#17191C] hover:bg-[#1EC05B]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>{isSi ? "WhatsApp ගල්කිස්ස" : "WhatsApp Mount Lavinia"}</span>
@@ -105,17 +105,17 @@ export default function MountLaviniaBranchPage({ lang = "en" }: { lang?: Locale 
                   href={branch.maps.directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded border border-white/25 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-white/25 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-white/20"
                 >
-                  <Navigation className="h-4 w-4 text-[#D87943]" aria-hidden="true" />
+                  <Navigation className="h-4 w-4 text-[#F05A28]" aria-hidden="true" />
                   <span>{isSi ? "මගපෙන්වීම" : "Get Directions"}</span>
                 </a>
               </div>
             </div>
 
             {/* Structured Branch Summary Panel */}
-            <div className="rounded-lg border border-white/15 bg-[#0B3D3B] p-6 space-y-3 text-sm">
-              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#D87943]">
+            <div className="rounded-sm border border-white/15 bg-[#17191C] p-6 space-y-3 text-sm">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-[#F05A28]">
                 {isSi ? "ශාඛා තොරතුරු" : "Branch Quick Facts"}
               </p>
               <p className="flex items-start gap-2.5 text-[#F4F1EA]">

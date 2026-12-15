@@ -9,7 +9,7 @@ export default function MobileCallCta({ lang = "en" }: { lang?: Locale }) {
   const whatsappUrl = buildBranchWhatsAppUrl("moratuwa", lang);
 
   return (
-    <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-2 sm:hidden">
+    <div className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 flex items-center gap-2 rounded-2xl glass-dark p-1.5 sm:hidden">
       <a
         href={mainBranch.primaryPhone.telHref}
         aria-label={
@@ -17,9 +17,9 @@ export default function MobileCallCta({ lang = "en" }: { lang?: Locale }) {
             ? `මොරටුව ප්‍රධාන ශාඛාව අමතන්න: ${mainBranch.primaryPhone.display}`
             : `Call Moratuwa Main Branch at ${mainBranch.primaryPhone.display}`
         }
-        className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#171B20] border border-white/15 px-3 py-2.5 text-xs font-bold text-[#F4F1EA] shadow-lg shadow-black/25 hover:bg-[#242A32] transition-colors"
+        className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#F81E0E] px-3 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#D91608] transition-colors"
       >
-        <Phone className="h-4 w-4 shrink-0 text-[#D87943]" aria-hidden="true" />
+        <Phone className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
         <span>{isSi ? "අමතන්න" : "Call Now"}</span>
       </a>
       <a
@@ -29,12 +29,12 @@ export default function MobileCallCta({ lang = "en" }: { lang?: Locale }) {
         aria-label={
           isSi
             ? `WhatsApp මගින් සම්බන්ධ වන්න: ${businessConfig.whatsapp.display}`
-            : `WhatsApp Bandula Battery at ${businessConfig.whatsapp.display}`
+            : `WhatsApp Bandula Battery Sales And Service at ${businessConfig.whatsapp.display}`
         }
-        className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2.5 text-xs font-bold text-[#171B20] shadow-lg shadow-black/25 hover:bg-[#1EC05B] transition-colors"
+        className="flex flex-1 min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-[#25D366] px-3 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#1ebe5d] transition-colors"
       >
-        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>WhatsApp</span>
+        <MessageCircle className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />
+        <span>{isSi ? "WhatsApp කරන්න" : "WhatsApp"}</span>
       </a>
     </div>
   );

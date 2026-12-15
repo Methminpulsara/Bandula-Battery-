@@ -149,7 +149,7 @@ const moratuwaBranch: BranchConfig = {
     telHref: "tel:+94112641053",
   },
   whatsapp: {
-    display: WHATSAPP_DISPLAY,
+    display: WHATSAPP_DISPLAY,  
     raw: WHATSAPP_RAW,
     defaultMessageEn:
       "Hello Bandula Battery Sales And Service, I would like to enquire about battery repair or charging at the Moratuwa branch.",

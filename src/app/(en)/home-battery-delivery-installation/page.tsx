@@ -206,8 +206,8 @@ export default function HomeBatteryDeliveryPage() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
                 <Image
-                  src="/images/batteries/td-automotive-battery-rack.jpg"
-                  alt="Automotive batteries stocked at Bandula Battery Moratuwa"
+                  src="/images/bandula/yuasa-agm-hybrid-batteries.jpg"
+                  alt="Automotive batteries stocked at Bandula Battery Sales And Service Moratuwa"
                   fill
                   sizes="(max-width: 1023px) calc(100vw - 2rem), 460px"
                   className="object-cover"
@@ -345,38 +345,33 @@ export default function HomeBatteryDeliveryPage() {
               </div>
             </div>
 
-            {/* F. Why Choose Bandula Battery */}
+            {/* F. Why Choose Bandula Battery Sales And Service */}
             <div className="lg:col-span-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#105452] mb-1">
-                Bandula Battery Parts &amp; Batteries
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#285B50] mb-1">
+                Bandula Battery Sales And Service
               </p>
-              <h2 className="text-xl sm:text-2xl font-black text-[#171B20]">
-                Why Choose Bandula Battery
+              <h2 className="text-xl sm:text-2xl font-black text-[#17191C]">
+                Why Choose Bandula Battery Sales And Service
               </h2>
               <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                We combine automotive battery supply with practical diagnostics and support at our
-                Moratuwa shop:
+                Serving drivers since 1991, we combine automotive battery supply with practical diagnostics and support at our Moratuwa shop:
               </p>
               <ul className="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-700">
                 <li className="flex items-start gap-2.5">
                   <Check className="h-4 w-4 text-[#16834A] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Automotive battery supply for cars, motorcycles, and hybrid vehicles</span>
+                  <span>Automotive battery supply for cars, motorcycles, three-wheelers, and hybrid vehicles</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="h-4 w-4 text-[#16834A] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Professional battery testing</span>
+                  <span>Battery testing and condition diagnosis</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="h-4 w-4 text-[#16834A] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Battery charging and battery replacement</span>
+                  <span>Battery repair, charging, and replacement</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <Check className="h-4 w-4 text-[#16834A] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>Vehicle key programming</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <Check className="h-4 w-4 text-[#16834A] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>24/7 emergency roadside battery assistance</span>
+                  <span>Moratuwa Main Location &amp; Chandula Battery Sales &amp; Service (Mount Lavinia)</span>
                 </li>
               </ul>
 

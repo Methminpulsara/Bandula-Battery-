@@ -9,9 +9,9 @@ import { isSinhalaPath, localizeHref, type Locale } from "@/lib/i18n";
 
 type ConsentState = "loading" | "unknown" | "accepted" | "declined";
 
-const CONSENT_STORAGE_KEY = "td-automotive-cookie-consent-v1";
-const OPEN_PREFERENCES_EVENT = "td:open-cookie-preferences";
-const CONSENT_CHANGE_EVENT = "td:cookie-consent-change";
+const CONSENT_STORAGE_KEY = "bandula-battery-cookie-consent-v1";
+const OPEN_PREFERENCES_EVENT = "bandula:open-cookie-preferences";
+const CONSENT_CHANGE_EVENT = "bandula:cookie-consent-change";
 
 declare global {
   interface Window {
@@ -106,7 +106,7 @@ export function CookiePreferencesButton({
       onClick={openCookiePreferences}
       className={
         className ||
-        "text-slate-300 transition-colors hover:text-white hover:underline underline-offset-2"
+        "text-[#F5F2EB]/75 transition-colors hover:text-white hover:underline underline-offset-2"
       }
     >
       {isSi ? "කුකී මනාපයන්" : "Cookie Preferences"}
@@ -128,7 +128,6 @@ export default function CookieConsent({ lang = "en" }: { lang?: Locale }) {
   );
   const [isReopened, setIsReopened] = useState(false);
 
-  // Keep the GA4 collection flag aligned with the saved consent choice.
   useEffect(() => {
     if (!hasValidGaId || consent === "loading") return;
     window[`ga-disable-${gaId}`] = consent !== "accepted";
@@ -149,7 +148,7 @@ export default function CookieConsent({ lang = "en" }: { lang?: Locale }) {
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, "accepted");
     } catch {
-      // The choice remains active for the current page even if storage is unavailable.
+      // Storage unavailable
     }
 
     if (hasValidGaId) {
@@ -167,7 +166,7 @@ export default function CookieConsent({ lang = "en" }: { lang?: Locale }) {
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, "declined");
     } catch {
-      // The choice remains active for the current page even if storage is unavailable.
+      // Storage unavailable
     }
 
     if (hasValidGaId) {
@@ -194,15 +193,15 @@ export default function CookieConsent({ lang = "en" }: { lang?: Locale }) {
           aria-live="polite"
           className="fixed inset-x-3 bottom-[4.5rem] z-40 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-md"
         >
-          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xl sm:p-5">
+          <div className="rounded-sm border border-[#E2DED5] bg-[#FFFFFF] p-4 shadow-xl sm:p-5">
             <div className="flex items-start justify-between gap-3">
-              <p className="text-xs leading-relaxed text-slate-700 sm:text-[13px]">
+              <p className="text-xs leading-relaxed text-[#77818A] sm:text-[13px]">
                 {isSi ? (
                   <>
                     ඔබ පිළිගන්නේ නම් පමණක් අපි විකල්ප Google Analytics කුකීස් භාවිතා කරමු. අපගේ{" "}
                     <Link
                       href={localizeHref("/privacy-policy", activeLang)}
-                      className="font-semibold text-[#171B20] underline underline-offset-2 hover:text-[#105452]"
+                      className="font-semibold text-[#17191C] underline underline-offset-2 hover:text-[#F05A28]"
                     >
                       පෞද්ගලිකත්ව ප්‍රතිපත්තිය
                     </Link>
@@ -215,7 +214,7 @@ export default function CookieConsent({ lang = "en" }: { lang?: Locale }) {
                     as explained in our{" "}
                     <Link
                       href="/privacy-policy"
-                      className="font-semibold text-[#171B20] underline underline-offset-2 hover:text-[#105452]"
+                      className="font-semibold text-[#17191C] underline underline-offset-2 hover:text-[#F05A28]"
                     >
                       Privacy Policy
                     </Link>
@@ -229,7 +228,7 @@ export default function CookieConsent({ lang = "en" }: { lang?: Locale }) {
                   type="button"
                   onClick={() => setIsReopened(false)}
                   aria-label={isSi ? "කුකී මනාපයන් වසන්න" : "Close cookie preferences"}
-                  className="shrink-0 rounded p-1 text-slate-600 hover:bg-slate-100 hover:text-slate-800"
+                  className="shrink-0 rounded p-1 text-[#77818A] hover:bg-[#F5F2EB] hover:text-[#17191C]"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -240,14 +239,14 @@ export default function CookieConsent({ lang = "en" }: { lang?: Locale }) {
               <button
                 type="button"
                 onClick={handleDecline}
-                className="rounded-md border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#171B20] transition-colors hover:bg-slate-50"
+                className="rounded-sm border border-[#E2DED5] bg-white px-4 py-2 text-xs font-bold text-[#17191C] transition-colors hover:bg-[#F5F2EB]"
               >
                 {isSi ? "ප්‍රතික්ෂේප කරන්න" : "Decline"}
               </button>
               <button
                 type="button"
                 onClick={handleAccept}
-                className="rounded-md bg-[#171B20] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#105452]"
+                className="rounded-sm bg-[#17191C] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#F05A28]"
               >
                 {isSi ? "පිළිගන්න" : "Accept"}
               </button>

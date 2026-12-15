@@ -58,30 +58,30 @@ export default function MoratuwaBranchPage({ lang = "en" }: { lang?: Locale }) {
   const faqs = getMoratuwaFaqs(lang);
 
   return (
-    <div className="bg-[#F4F1EA] text-[#171B20]">
+    <div className="bg-[#F5F2EB] text-[#17191C]">
       {/* Main Branch Split Hero */}
-      <section className="border-b border-[#D9DED9] bg-[#171B20] py-10 sm:py-14 text-[#F4F1EA]">
+      <section className="border-b border-[#E2DED5] bg-[#17191C] py-10 sm:py-14 text-[#F5F2EB]">
         <Container>
           <Breadcrumb
             items={[
               { label: isSi ? "මුල් පිටුව" : "Home", href: localizeHref("/", lang) },
-              { label: isSi ? "මොරටුව ප්‍රධාන ශාඛාව" : "Moratuwa Main Branch" },
+              { label: isSi ? "මොරටුව ප්‍රධාන ශාඛාව" : "Moratuwa Main Location" },
             ]}
           />
           <div className="mt-5 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <span className="inline-block rounded bg-[#D87943] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#171B20]">
+              <span className="inline-block rounded-xs bg-[#F05A28] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white">
                 {isSi ? branch.relationshipLabelSi : branch.relationshipLabel}
               </span>
-              <h1 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">
+              <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 {isSi
-                  ? "මොරටුව බැටරි අලුත්වැඩියා සහ චාජ් කිරීම — බන්දුල බැටරි"
-                  : "Battery Repair & Charging in Moratuwa | Bandula Battery"}
+                  ? "මොරටුව බැටරි අලුත්වැඩියා සහ චාජ් කිරීම — බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස්"
+                  : "Battery Repair & Charging in Moratuwa | Bandula Battery Sales And Service"}
               </h1>
-              <p className="mt-3 text-sm sm:text-base text-[#F4F1EA]/80 leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#F5F2EB]/80 leading-relaxed">
                 {isSi
-                  ? "මොරටුව පැරණි ගාලු පාරේ පිහිටි බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් ප්‍රධාන ශාඛාවෙන් වෘත්තීය බැටරි පරීක්ෂාව, චාජ් කිරීම, අලුත්වැඩියාව සහ බැටරි සවිකිරීම."
-                  : "Visit Bandula Battery Sales & Service — our main branch on Old Galle Road, Moratuwa — for battery repair, battery charging, battery testing, and replacement batteries."}
+                  ? "1991 සිට මොරටුව පැරණි ගාලු පාරේ පිහිටි බන්දුල බැටරි සේල්ස් ඇන්ඩ් සර්විස් ප්‍රධාන ආයතනයෙන් මොරටුව, පානදුර, පිළියන්දල සහ රත්මලාන අවට රියදුරන්ට බැටරි පරීක්ෂාව, චාජ් කිරීම, අලුත්වැඩියාව සහ බැටරි සවිකිරීම."
+                  : "Visit Bandula Battery Sales And Service — our main location on Old Galle Road, Moratuwa — serving drivers from Moratuwa, Panadura, Piliyandala, and Ratmalana with battery repair, battery charging, testing, and replacement."}
               </p>
 
               <div className="mt-5 space-y-2 text-sm text-[#F4F1EA]/90">

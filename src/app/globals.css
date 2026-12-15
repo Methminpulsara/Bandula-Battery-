@@ -1,30 +1,47 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
-  --font-sans: var(--font-dm-sans), var(--font-noto-sinhala), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-noto-sinhala), var(--font-dm-sans), sans-serif;
+  --font-sans: var(--font-manrope), var(--font-noto-sinhala), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-noto-sinhala), var(--font-manrope), sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
-  --color-graphite: #17191C;
-  --color-charcoal: #252A2E;
-  --color-canvas: #F5F2EB;
-  --color-surface: #FFFFFF;
-  --color-orange: #F05A28;
-  --color-steel: #77818A;
-  --color-green: #285B50;
-  --color-border: #E2DED5;
+  --color-brand-red: #F81E0E;
+  --color-brand-red-dark: #D91608;
+  --color-brand-blue: #0302CF;
+  --color-brand-blue-dark: #02029E;
   --color-whatsapp: #25D366;
 }
 
 :root {
-  --bg-canvas: #F5F2EB;
-  --bg-surface: #FFFFFF;
-  --ink-primary: #17191C;
-  --ink-charcoal: #252A2E;
-  --ink-steel: #77818A;
-  --signal-orange: #F05A28;
-  --deep-green: #285B50;
-  --border-subtle: #E2DED5;
+  /* Official Bandula Battery Logo Colours (sampled from public/logo.jpeg) */
+  --brand-red: #F81E0E;
+  --brand-red-hover: #D91608;
+  --brand-blue: #0302CF;
+  --brand-blue-hover: #02029E;
   --whatsapp-green: #25D366;
+
+  /* Light Theme Tokens (Default) */
+  --bg-page: #F5F2EB;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FAF8F4;
+  --text-primary: #17191C;
+  --text-muted: #5C646D;
+  --border-subtle: #E2DED5;
+  --glass-bg: rgba(255, 255, 255, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.65);
+}
+
+.dark {
+  /* Dark Theme Tokens */
+  --bg-page: #111317;
+  --bg-surface: #1A1D24;
+  --bg-surface-elevated: #232832;
+  --text-primary: #F5F2EB;
+  --text-muted: #A1AAB3;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --glass-bg: rgba(26, 29, 36, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.14);
 }
 
 * {
@@ -33,15 +50,16 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
   font-family: var(--font-sans);
-  background: #F5F2EB;
-  color: #17191C;
+  background: var(--bg-page);
+  color: var(--text-primary);
   font-size: 16px;
   line-height: 1.65;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 h1,
@@ -61,8 +79,37 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #F05A28;
+  outline: 2px solid var(--brand-red);
   outline-offset: 2px;
+}
+
+/* Selective Glassmorphism Surfaces with graceful fallback */
+.glass-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 36px -8px rgba(23, 25, 28, 0.1);
+}
+
+@supports (backdrop-filter: blur(14px)) {
+  .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+}
+
+.glass-dark {
+  background: rgba(23, 25, 28, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4);
+}
+
+@supports (backdrop-filter: blur(14px)) {
+  .glass-dark {
+    background: rgba(23, 25, 28, 0.76);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 }
 
 /* Initial load & scroll-triggered editorial motion */
@@ -80,12 +127,12 @@ textarea:focus-visible {
 @keyframes bandulaImageClip {
   from {
     opacity: 0;
-    clip-path: inset(8% 0% 8% 0%);
+    clip-path: inset(8% 0% 8% 0% round 20px);
     transform: scale(1.04);
   }
   to {
     opacity: 1;
-    clip-path: inset(0% 0% 0% 0%);
+    clip-path: inset(0% 0% 0% 0% round 20px);
     transform: scale(1);
   }
 }
@@ -142,13 +189,13 @@ textarea:focus-visible {
 
 .reveal-image-clip {
   opacity: 0;
-  clip-path: inset(6% 0% 6% 0%);
+  clip-path: inset(6% 0% 6% 0% round 20px);
   transform: scale(1.03);
 }
 
 .reveal-image-clip.is-visible {
   opacity: 1;
-  clip-path: inset(0% 0% 0% 0%);
+  clip-path: inset(0% 0% 0% 0% round 20px);
   transform: scale(1);
 }
 

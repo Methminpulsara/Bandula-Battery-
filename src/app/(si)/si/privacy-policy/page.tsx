@@ -55,31 +55,31 @@ export default function SinhalaPrivacyPolicyPage() {
       <section className="border-b border-slate-200 bg-white py-12 sm:py-16">
         <Container className="max-w-3xl">
           <div className="space-y-8 text-sm leading-relaxed text-slate-700">
-            <div className="rounded-xl border border-slate-200 bg-[#F4F1EA] p-5">
-              <p className="font-bold text-[#171B20]">ප්‍රතිපත්ති තොරතුරු</p>
+            <div className="rounded-sm border border-[#E2DED5] bg-[#F5F2EB] p-5">
+              <p className="font-bold text-[#17191C]">ප්‍රතිපත්ති තොරතුරු</p>
               <p className="mt-2">
                 <strong>අවසන් යාවත්කාලීනය:</strong> {LAST_UPDATED_SI}
               </p>
               <p className="mt-1">
-                <strong>ආයතනය:</strong> {businessConfig.legalName} ({businessConfig.displayName}).
+                <strong>ප්‍රධාන ආයතනය:</strong> {businessConfig.legalName} (නො. 05, පැරණි ගාලු පාර, මොරටුව 10400).
               </p>
               <p className="mt-1">
-                <strong>ලිපිනය:</strong> නො. 05, පැරණි ගාලු පාර, මොරටුව 10400.
+                <strong>ගල්කිස්ස ශාඛාව:</strong> {businessConfig.branches["mount-lavinia"].name} (නො. 227, ටෙම්ප්ලර්ස් පාර, ගල්කිස්ස).
               </p>
               <p className="mt-1">
-                <strong>පෞද්ගලිකත්ව විමසීම්:</strong>{" "}
+                <strong>පෞද්ගලිකත්ව විමසීම් (දුරකථන):</strong>{" "}
                 <a
-                  href={`mailto:${businessConfig.privacyEmail}`}
-                  className="font-semibold text-[#171B20] underline underline-offset-2"
+                  href={businessConfig.privacyTelHref}
+                  className="font-semibold text-[#17191C] underline underline-offset-2 hover:text-[#F05A28]"
                 >
-                  {businessConfig.privacyEmail}
+                  {businessConfig.privacyPhone}
                 </a>
               </p>
             </div>
 
             <PolicySection title="1. අප කවුරුන්ද සහ මෙම ප්‍රතිපත්තිය ආවරණය කරන දේ">
               <p>
-                මෙම වෙබ් අඩවිය {businessConfig.legalName} (&quot;Bandula Battery&quot;) විසින් ක්‍රියාත්මක
+                මෙම වෙබ් අඩවිය {businessConfig.legalName} සහ එහි ගල්කිස්ස ශාඛාව වන {businessConfig.branches["mount-lavinia"].name} විසින් ක්‍රියාත්මක
                 කරනු ලැබේ. ඔබ අපගේ වෙබ් අඩවියට පිවිසෙන විට, දුරකථනයෙන් හෝ WhatsApp මගින් සම්බන්ධ වන
                 විට, විමසීම් පෝරමය භාවිතා කරන විට හෝ Google Maps භාවිතා කරන විට තොරතුරු හසුරුවන ආකාරය
                 මෙහි පැහැදිලි කෙරේ.
@@ -140,7 +140,7 @@ export default function SinhalaPrivacyPolicyPage() {
               <p>
                 ඔබගේ කුකී තේරීම{" "}
                 <code className="rounded bg-slate-100 px-1.5 py-0.5 text-xs">
-                  td-automotive-cookie-consent-v1
+                  bandula-battery-cookie-consent-v1
                 </code>{" "}
                 යටතේ ඔබේ බ්‍රව්සරයේ local storage හි සුරැකේ. ඔබට ඕනෑම වේලාවක පාදමේ ඇති{" "}
                 <CookiePreferencesButton
@@ -178,12 +178,12 @@ export default function SinhalaPrivacyPolicyPage() {
               <p>
                 ඔබ ලබාදුන් තොරතුරු සම්බන්ධයෙන් විමසීමට, නිවැරදි කිරීමට හෝ මකා දැමීමට අවශ්‍ය නම්{" "}
                 <a
-                  href={`mailto:${businessConfig.privacyEmail}`}
-                  className="font-semibold text-[#171B20] underline underline-offset-2"
+                  href={businessConfig.privacyTelHref}
+                  className="font-semibold text-[#17191C] underline underline-offset-2"
                 >
-                  {businessConfig.privacyEmail}
+                  {businessConfig.privacyPhone}
                 </a>{" "}
-                වෙත ඊමේල් පණිවිඩයක් යොමු කරන්න.
+                අංකයට අමතන්න.
               </p>
             </PolicySection>
           </div>

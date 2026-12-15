@@ -1,5 +1,5 @@
 import "@/app/globals.css";
-import { DM_Sans, Space_Grotesk, JetBrains_Mono, Noto_Sans_Sinhala } from "next/font/google";
+import { Manrope, Plus_Jakarta_Sans, JetBrains_Mono, Noto_Sans_Sinhala } from "next/font/google";
 import SiteHeader from "@/components/layout/header/site-header";
 import SiteFooter from "@/components/layout/footer/site-footer";
 import MobileCallCta from "@/components/layout/mobile-call-cta";
@@ -8,17 +8,17 @@ import { buildLocalBusinessSchema, buildWebSiteSchema } from "@/lib/schema";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-const dmSans = DM_Sans({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
+  variable: "--font-manrope",
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  weight: ["500", "600", "700"],
+  variable: "--font-jakarta",
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -36,6 +36,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('bandula-theme');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}})();`;
+
 export default function RootShell({
   lang,
   children,
@@ -49,12 +51,16 @@ export default function RootShell({
   return (
     <html
       lang={lang}
-      className={`${dmSans.variable} ${spaceGrotesk.variable} ${notoSinhala.variable} ${jetbrainsMono.variable} h-full scroll-smooth`}
+      suppressHydrationWarning
+      className={`${manrope.variable} ${plusJakarta.variable} ${notoSinhala.variable} ${jetbrainsMono.variable} h-full scroll-smooth`}
       data-scroll-behavior="smooth"
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body
-        className={`flex min-h-full flex-col bg-[#F5F2EB] font-sans antialiased text-[#17191C] ${
-          lang === "si" ? "leading-[1.75]" : ""
+        className={`flex min-h-full flex-col bg-[#F5F2EB] dark:bg-[#111317] font-sans antialiased text-[#17191C] dark:text-[#F5F2EB] ${
+          lang === "si" ? "leading-[1.8]" : ""
         }`}
       >
         <script

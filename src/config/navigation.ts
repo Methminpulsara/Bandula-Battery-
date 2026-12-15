@@ -11,8 +11,9 @@ export const mainNavigation: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Battery Repair", href: "/battery-repair" },
   { label: "Battery Charging", href: "/battery-charging" },
-  { label: "Our Branches", href: "/branches/moratuwa" },
-  { label: "Battery Products", href: "/batteries" },
+  { label: "Our Branches", href: "/branches" },
+  { label: "Batteries", href: "/batteries" },
+  { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -58,10 +59,10 @@ export const footerServiceLinks: NavLink[] = [
 ];
 
 export const footerBranchLinks: NavLink[] = [
+  { label: "About Us (Est. 1991)", href: "/about" },
   { label: "Moratuwa Main Branch", href: "/branches/moratuwa" },
   { label: "Chandula Battery Sales & Service", href: "/branches/mount-lavinia" },
   { label: "Contact & Directions", href: "/contact" },
-  { label: "About Us", href: "/about" },
   { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
